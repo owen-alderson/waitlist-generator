@@ -16,8 +16,10 @@ Output: index.html — ready to push to GitHub Pages.
 """
 
 from html import escape
+import re
 import sys
 from pathlib import Path
+from typing import Optional
 from datetime import datetime
 
 
@@ -293,6 +295,12 @@ def prompt(label: str, default: str = "") -> str:
     return val or default
 
 
+def parse_accent(text: str) -> Optional[str]:
+    """'#c9a84c', 'c9a84c' or 'fa0' as a CSS hex colour, or None if it isn't one."""
+    hex_digits = text.strip().removeprefix("#")
+    return f"#{hex_digits}" if re.fullmatch(r"[0-9a-fA-F]{3}|[0-9a-fA-F]{6}", hex_digits) else None
+
+
 def parse_prop(text: str) -> tuple[str, str]:
     """Split 'Title: description' or just return as title with empty desc."""
     if ":" in text:
@@ -352,7 +360,10 @@ def main():
     name    = prompt("Startup name", "Tidepool")
     tagline = prompt("One-liner tagline", "Shared field notes for small research teams")
     cta     = prompt("CTA button text", "Request Access")
-    accent  = prompt("Accent color (hex)", DEFAULT_ACCENT)
+    accent  = parse_accent(prompt("Accent color (hex)", DEFAULT_ACCENT))
+    while accent is None:
+        print("  That isn't a hex colour like #4f8ef7.")
+        accent = parse_accent(prompt("Accent color (hex)", DEFAULT_ACCENT))
     emoji   = prompt("Logo emoji", "✦")
 
     print("\n  Value propositions (format: 'Title: short description')\n")
