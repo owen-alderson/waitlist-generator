@@ -15,6 +15,7 @@ You'll be prompted for:
 Output: index.html — ready to push to GitHub Pages.
 """
 
+from html import escape
 import sys
 from pathlib import Path
 from datetime import datetime
@@ -321,9 +322,11 @@ def generate(
     emoji: str,
     output_path: Path,
 ):
+    # Everything typed at the prompts is text, so "R&D <teams>" shows as typed.
+    name, tagline, cta, emoji = (escape(v, quote=False) for v in (name, tagline, cta, emoji))
     props_html = ""
     for i, prop in enumerate(props[:3]):
-        title, desc = parse_prop(prop)
+        title, desc = (escape(v, quote=False) for v in parse_prop(prop))
         props_html += PROP_TEMPLATE.format(
             icon=PROP_ICONS[i], title=title, desc=desc or title
         )
