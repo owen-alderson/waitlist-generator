@@ -359,7 +359,7 @@ def main():
         props.append(p)
 
     output = Path("index.html")
-    if output.exists() and prompt(f"{output} already exists here. Replace it? (y/N)", "n").lower() not in ("y", "yes"):
+    if output.exists() and prompt(f"{output} already exists here. Replace it? (y/N)").lower() not in ("y", "yes"):
         print("\n  Nothing written. Run it from another folder, or answer y to replace the file.\n")
         return
     generate(
