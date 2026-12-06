@@ -62,4 +62,4 @@ See [`example/index.html`](example/index.html) for a demo page for a made-up sta
 python3 generate.py
 ```
 
-Requires Python 3.6+.
+Requires Python 3.9+.
